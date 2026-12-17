@@ -4,19 +4,35 @@
 
 没有任何构建步骤——编辑文件、提交、推送，几十秒后线上就是新的。
 
+主题是 Claude 风格：暖纸底色、陶土橙强调色、衬线标题，吉祥物是 Claude Code 的橙色像素小蟹 **Clawd**
+（`assets/clawd.svg`，首页、关于页、404 和 STM32 复习站的图标里都有它）。
+
 ## 目录结构
 
 ```
-index.html          首页（个人介绍 + 文章列表）
+index.html          首页（Clawd + 终端 hero、项目与复习站、文章列表）
 about.html          关于
-404.html            找不到页面时的兜底
+404.html            找不到页面时的兜底（Clawd 摇头）
 posts/
   hello.html        文章示例
   rea-cn.html       文章示例
-assets/style.css    全站样式（含深色模式）
-favicon.svg         站点图标
+stm32/
+  index.html        STM32F103VET6 复习站（单文件，内嵌图片，从 sex/复习网页.html 部署）
+assets/
+  style.css         全站样式（Claude 风格主题 + 深色模式）
+  clawd.svg         Clawd 像素小蟹（独立 SVG，可复用的吉祥物）
+game2/              合成大奶娃 · 破解版
+sql.html            旧页面：MySQL 实训全解
+sql2.html           旧页面：MySQL 实训复习资料
+favicon.svg         站点图标（Clawd 像素头像）
 .nojekyll           告诉 GitHub Pages 不要用 Jekyll 处理这些文件
 ```
+
+## Clawd 是什么
+
+Claude Code CLI 里那只橙色像素小蟹，用 18×5 的终端半格字符拼出来，实际是 18×10 的像素网格：
+`#D97757` 橙色身体 + 两只 `#1F1E1D` 方眼 + 四条 1×2 的腿。站内所有 Clawd 都是这份网格的 SVG 复刻
+（`shape-rendering="crispEdges"`），眼睛带一个 `scaleY` 眨眼动画，外面再套 `clawd-bob` 上下浮动。
 
 ## 写一篇新文章
 
@@ -43,6 +59,12 @@ python -m http.server 8000
 
 本机已经装了 Python，所以不用再额外安装什么。习惯用 VS Code 的话，装个 Live Server 插件，
 右键 `index.html` → Open with Live Server 也是一样的效果。
+
+## 更新 STM32 复习站
+
+源文件在 `sex/复习网页.html`（单文件、图片以 WebP base64 内嵌），部署到 `stm32/index.html`：
+只把左上角品牌标记从 `ST` 换成 Clawd，并在右上角加了一个「← 博客」返回按钮，其余内容原样。
+更新时重新复制一份再替换这两处即可。
 
 ## 绑定自定义域名
 

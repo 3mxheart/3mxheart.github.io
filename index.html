@@ -4,64 +4,204 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MMMxheart · 咕咕咕</title>
-    <meta name="description" content="MMMxheart 的博客：前端、逆向分析和日常折腾。" />
+    <meta name="description" content="MMMxheart 的博客：前端、逆向分析、嵌入式复习和日常折腾。" />
+    <meta name="theme-color" content="#f7f4ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d1c19" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/assets/style.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">
-        <span class="brand-mark">M</span>
-        <span class="brand-text">MMMxheart</span>
-      </a>
-      <nav class="site-nav">
-        <a href="/">文章</a>
-        <a href="/about.html">关于</a>
-        <a href="https://github.com/3mxheart" target="_blank" rel="noreferrer">GitHub</a>
-      </nav>
+      <div class="site-header-in">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <span class="clawd" aria-hidden="true">
+              <svg viewBox="-1 -1 20 12" xmlns="http://www.w3.org/2000/svg">
+                <g fill="currentColor" shape-rendering="crispEdges">
+                  <rect x="3" y="0" width="12" height="4" />
+                  <rect x="1" y="4" width="16" height="2" />
+                  <rect x="3" y="6" width="12" height="2" />
+                  <rect x="4" y="8" width="1" height="2" />
+                  <rect x="6" y="8" width="1" height="2" />
+                  <rect x="11" y="8" width="1" height="2" />
+                  <rect x="13" y="8" width="1" height="2" />
+                </g>
+                <g fill="#1f1e1d" shape-rendering="crispEdges">
+                  <rect class="eye" x="5" y="2" width="1" height="2" />
+                  <rect class="eye" x="12" y="2" width="1" height="2" />
+                </g>
+              </svg>
+            </span>
+          </span>
+          <span class="brand-text">MMMxheart</span>
+        </a>
+        <nav class="site-nav">
+          <a href="#projects">项目</a>
+          <a href="#posts">文章</a>
+          <a href="/about.html">关于</a>
+          <a href="https://github.com/3mxheart" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+      </div>
     </header>
 
     <main class="wrap">
       <section class="hero">
-        <p class="eyebrow">Blog</p>
-        <h1>咕咕咕</h1>
-        <p class="lead">
-          这里是 MMMxheart 的博客。想到什么写什么，更新随缘。
-        </p>
-        <div class="links">
-          <a class="btn" href="https://github.com/3mxheart" target="_blank" rel="noreferrer">GitHub 主页</a>
+        <div class="hero-copy">
+          <span class="pill">Hello · 咕咕咕</span>
+          <h1>想到什么，<br /><span class="accent">就写什么。</span></h1>
+          <p class="lead">
+            这里是 MMMxheart 的博客。前端、逆向、嵌入式，还有一些没头没尾的折腾记录，
+            顺便给复习资料安了个家。
+          </p>
+          <div class="meta-row">
+            <span>前端</span><i></i>
+            <span>逆向</span><i></i>
+            <span>STM32 / 嵌入式</span><i></i>
+            <span>更新随缘</span>
+          </div>
+          <div class="links">
+            <a class="btn" href="#posts">读文章 ↓</a>
+            <a class="btn btn-ghost" href="/stm32/">STM32 复习站 ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="clawd-stage">
+            <div class="bubble">咕咕咕～ 今天写点什么？</div>
+            <span class="clawd clawd-big clawd-bob" role="img" aria-label="Clawd，Claude Code 的橙色像素小蟹">
+              <svg viewBox="-1 -1 20 12" xmlns="http://www.w3.org/2000/svg">
+                <g fill="currentColor" shape-rendering="crispEdges">
+                  <rect x="3" y="0" width="12" height="4" />
+                  <rect x="1" y="4" width="16" height="2" />
+                  <rect x="3" y="6" width="12" height="2" />
+                  <rect x="4" y="8" width="1" height="2" />
+                  <rect x="6" y="8" width="1" height="2" />
+                  <rect x="11" y="8" width="1" height="2" />
+                  <rect x="13" y="8" width="1" height="2" />
+                </g>
+                <g fill="#1f1e1d" shape-rendering="crispEdges">
+                  <rect class="eye" x="5" y="2" width="1" height="2" />
+                  <rect class="eye" x="12" y="2" width="1" height="2" />
+                </g>
+              </svg>
+            </span>
+          </div>
+          <div class="terminal" aria-hidden="true">
+            <div class="term-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="term-title">clawd@mmmxheart: ~</span>
+            </div>
+            <div class="term-body">
+              <div><span class="p">$</span>whoami</div>
+              <div class="o">MMMxheart · 咕咕咕</div>
+              <div><span class="p">$</span>ls ~/blog</div>
+              <div class="o">posts/ stm32/ game2/ about.html</div>
+              <div><span class="p">$</span><span class="caret"></span></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="posts">
-        <h2>游戏</h2>
-        <ul class="post-list">
-          <li>
-            <a href="/game2/">
-              <h3>合成大奶娃 · 破解版</h3>
-              <p>加了「自选下一颗」的破解版，默认不上传成绩。</p>
-            </a>
-          </li>
-        </ul>
+      <section class="section" id="projects">
+        <div class="sec-head">
+          <h2>项目与复习站</h2>
+          <span class="sec-note">自己做的、整理过的，都在这</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="/stm32/">
+            <div class="card-top">
+              <span class="tag">STM32 · 嵌入式</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <h3>STM32F103VET6 复习站</h3>
+            <p>
+              7 个综合项目 + 9 个基础任务，共 16 个 Keil5 工程：引脚速查、CubeMX 实拍截图、
+              代码讲解、工程排错与自测题，一页看全。
+            </p>
+            <div class="chips"><span>16 工程</span><span>CubeMX 截图</span><span>自测题</span></div>
+          </a>
+          <a class="card" href="/game2/">
+            <div class="card-top">
+              <span class="tag">小游戏 · Canvas</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <h3>合成大奶娃 · 破解版</h3>
+            <p>加了「自选下一颗」的魔改版，默认不上传成绩，想怎么合就怎么合。</p>
+            <div class="chips"><span>自选下一颗</span><span>离线可玩</span></div>
+          </a>
+          <a class="card" href="/sql.html">
+            <div class="card-top">
+              <span class="tag">MySQL · 课程复习</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <h3>MySQL 实训全解</h3>
+            <p>行行注释的实训脚本，加上和老知识点的对比，照着敲一遍就能过。</p>
+            <div class="chips"><span>行行注释</span><span>知识对比</span></div>
+          </a>
+          <a class="card" href="/sql2.html">
+            <div class="card-top">
+              <span class="tag">MySQL · 复习资料</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <h3>《MySQL 数据库应用案例教程》复习资料</h3>
+            <p>按章节整理的实训复习资料，考前翻一翻。</p>
+            <div class="chips"><span>章节整理</span><span>考前速查</span></div>
+          </a>
+        </div>
       </section>
 
-      <section class="posts">
-        <h2>文章</h2>
-        <!-- 新增文章：复制一个 <li>，改掉日期、标题、链接和摘要即可 -->
+      <section class="section" id="posts">
+        <div class="sec-head">
+          <h2>文章</h2>
+          <span class="sec-note">更新随缘，想到就写</span>
+        </div>
         <ul class="post-list">
-          <li class="post-item">
-            <a class="post-link" href="/posts/2024-06-01-hello-world.html">
-              <time class="post-date" datetime="2024-06-01">2024-06-01</time>
-              <h3 class="post-title">Hello World</h3>
-              <p class="post-excerpt">这是我的第一篇博客文章，记录了我开始写博客的心情和计划。</p>
+          <li>
+            <a class="post-row" href="/posts/hello.html">
+              <div>
+                <h3>开张：为什么要折腾一个自己的博客</h3>
+                <p>把散落在各处的经验搬到一个能长期留下来的地方。</p>
+              </div>
+              <time datetime="2026-10-14">2026-10-14<span class="go">→</span></time>
+            </a>
+          </li>
+          <li>
+            <a class="post-row" href="/posts/rea-cn.html">
+              <div>
+                <h3>把 REA 的中文官网在本地跑起来，并 fork 了一份</h3>
+                <p>从一个 zip 包开始：装依赖、构建、本地预览，最后接到自己的 GitHub 账号。</p>
+              </div>
+              <time datetime="2026-10-14">2026-10-14<span class="go">→</span></time>
             </a>
           </li>
         </ul>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>© <span id="year">2026</span> MMMxheart · 由 GitHub Pages 托管</p>
+    <footer class="site-footer wide">
+      <div class="site-footer-in">
+        <p>© <span id="year">2026</span> MMMxheart · 由 GitHub Pages 托管</p>
+        <span class="clawd-mark">
+          <span class="clawd" aria-hidden="true">
+            <svg viewBox="-1 -1 20 12" xmlns="http://www.w3.org/2000/svg">
+              <g fill="currentColor" shape-rendering="crispEdges">
+                <rect x="3" y="0" width="12" height="4" />
+                <rect x="1" y="4" width="16" height="2" />
+                <rect x="3" y="6" width="12" height="2" />
+                <rect x="4" y="8" width="1" height="2" />
+                <rect x="6" y="8" width="1" height="2" />
+                <rect x="11" y="8" width="1" height="2" />
+                <rect x="13" y="8" width="1" height="2" />
+              </g>
+              <g fill="#1f1e1d" shape-rendering="crispEdges">
+                <rect class="eye" x="5" y="2" width="1" height="2" />
+                <rect class="eye" x="12" y="2" width="1" height="2" />
+              </g>
+            </svg>
+          </span>
+          <span><b>Clawd</b> 在终端里看家</span>
+        </span>
+      </div>
     </footer>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();

@@ -1,7 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#1c1b19" />
-  <path
-    d="M14 46V18h6.6l11.4 17.2L43.4 18H50v28h-6.4V29.8L32.6 46h-1.2L20.4 29.8V46z"
-    fill="#fbfaf8"
-  />
+  <rect width="64" height="64" rx="15" fill="#1F1E1D" />
+  <g transform="translate(8.6 19) scale(2.6)" fill="#D97757" shape-rendering="crispEdges">
+    <rect x="3" y="0" width="12" height="4" />
+    <rect x="1" y="4" width="16" height="2" />
+    <rect x="3" y="6" width="12" height="2" />
+    <rect x="4" y="8" width="1" height="2" />
+    <rect x="6" y="8" width="1" height="2" />
+    <rect x="11" y="8" width="1" height="2" />
+    <rect x="13" y="8" width="1" height="2" />
+  </g>
+  <g transform="translate(8.6 19) scale(2.6)" fill="#1F1E1D" shape-rendering="crispEdges">
+    <rect x="5" y="2" width="1" height="2" />
+    <rect x="12" y="2" width="1" height="2" />
+  </g>
 </svg>

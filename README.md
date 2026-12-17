@@ -17,7 +17,9 @@ posts/
   hello.html        文章示例
   rea-cn.html       文章示例
 stm32/
-  index.html        STM32F103VET6 复习站（单文件，内嵌图片，从 sex/复习网页.html 部署）
+  index.html        STM32F103VET6 复习站（约 210KB，gzip 后 ~64KB）
+  img/<id>.webp     20 张 CubeMX 原图（1936×1056，~1.8MB，灯箱 1:1 用，按需加载）
+  img/t/<id>.webp   同名缩略图（960 宽，~20KB/张，列表用，loading=lazy）
 assets/
   style.css         全站样式（Claude 风格主题 + 深色模式）
   clawd.svg         Clawd 像素小蟹（独立 SVG，可复用的吉祥物）
@@ -62,9 +64,17 @@ python -m http.server 8000
 
 ## 更新 STM32 复习站
 
-源文件在 `sex/复习网页.html`（单文件、图片以 WebP base64 内嵌），部署到 `stm32/index.html`：
-只把左上角品牌标记从 `ST` 换成 Clawd，并在右上角加了一个「← 博客」返回按钮，其余内容原样。
-更新时重新复制一份再替换这两处即可。
+源文件在 `sex/复习网页.html`（2.7MB 单文件，20 张图以 WebP base64 内嵌在 JS 里——这就是首屏慢的根源）。
+用工作区的 `tools/deploy_stm32.py` 部署（幂等，可重复跑）：
+
+```bash
+python tools/deploy_stm32.py
+```
+
+脚本做的事：把内嵌图抽成 `img/<id>.webp` + `img/t/<id>.webp`（ffmpeg 缩到 960 宽、q78），
+列表 `<img>` 改成缩略图 + `loading="lazy" decoding="async"` + `data-full` 指向原图，
+灯箱打开（或鼠标悬停预取）时才拉原图；顺带把品牌标换 Clawd、右上加「← 博客」。
+首屏传输从 ~2.6MB 降到 ~64KB（gzip 后 HTML），列表里每张缩略图 ~20KB 且进入视口才加载。
 
 ## 绑定自定义域名
 
